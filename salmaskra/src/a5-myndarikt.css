@@ -1,0 +1,187 @@
+@page { size: A4 landscape; margin: 0; }
+html, body { margin: 0; padding: 0; background: #fff; }
+body {
+  width: 297mm;
+  height: 210mm;
+  display: flex;
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  color: #222;
+  position: relative;
+  overflow: hidden;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.sida {
+  width: 148.5mm;
+  height: 210mm;
+  box-sizing: border-box;
+  position: relative;
+  background: #fbfaf7;
+  overflow: hidden;
+}
+.brot {
+  position: absolute;
+  left: 148.5mm;
+  top: 0;
+  width: 0.25mm;
+  height: 100%;
+  background: #ddd;
+  z-index: 3;
+}
+.drog {
+  position: absolute;
+  bottom: 7mm;
+  right: 7mm;
+  font-family: "Noto Serif", Georgia, serif;
+  font-size: 3mm;
+  letter-spacing: 0.35em;
+  color: #b0413e;
+  border: 0.3mm solid #b0413e;
+  padding: 1mm 2.2mm;
+  opacity: 0.7;
+  transform: rotate(5deg);
+  z-index: 4;
+  background: rgba(251,250,247,0.7);
+}
+.drog.v { left: 7mm; right: auto; transform: rotate(-5deg); }
+.drog.ljost { color: #fff; border-color: #fff; background: rgba(0,0,0,0.25); }
+.ph { color: #8a6d3b; }
+.ph.ljost { color: #e8d9b8; }
+
+/* Forsíða, mynd yfir alla síðuna */
+.forsida .fullmynd {
+  position: absolute;
+  inset: 0;
+}
+.forsida .fullmynd img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  display: block;
+}
+.forsida .skyggni {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 95mm;
+  background: linear-gradient(to top, rgba(20,18,14,0.88) 40%, rgba(20,18,14,0));
+}
+.forsida .texti {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 14mm 12mm 16mm;
+  color: #f7f4ee;
+  text-align: center;
+  z-index: 2;
+}
+.forsida .nafn {
+  font-size: 9mm;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  margin-bottom: 4mm;
+  color: #fff;
+}
+.forsida .dagsetningar, .forsida .utfor {
+  font-size: 3.8mm;
+  line-height: 1.5;
+  font-style: italic;
+  color: #ece7dc;
+}
+.forsida .utfor { margin-top: 5mm; }
+
+/* Baksíða, myndanet. Fjöldi <figure> ræður uppsetningu; .thakkir situr neðst. */
+.grid {
+  position: absolute;
+  inset: 7mm;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 1fr;
+  gap: 3.5mm;
+}
+.grid > figure {
+  margin: 0;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  background: #eee;
+}
+.grid img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.grid .thakkir {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 3.6mm;
+  line-height: 1.55;
+  font-style: italic;
+  padding: 3mm 4mm;
+  background: #f7f4ee;
+}
+/* Ein mynd + þakkir: myndin fyllir breiddina */
+.grid:has(> figure:only-of-type) {
+  grid-template-columns: 1fr;
+}
+/* Nákvæmlega 3 eða 5 myndir: efsta myndin breið */
+.grid:has(> figure:nth-of-type(3):last-of-type) > figure:first-of-type,
+.grid:has(> figure:nth-of-type(5):last-of-type) > figure:first-of-type {
+  grid-column: 1 / -1;
+}
+
+/* Innsíða vinstri, myndir. 1–3 lóðrétt; 4+ tvær dálkar. class="stor" hækkar eina mynd. */
+.myndadalkur {
+  position: absolute;
+  inset: 7mm;
+  display: flex;
+  flex-direction: column;
+  gap: 3.5mm;
+}
+.myndadalkur > figure {
+  flex: 1 1 0;
+  margin: 0;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  background: #eee;
+}
+.myndadalkur > figure.stor { flex: 1.45 1 0; }
+.myndadalkur img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.myndadalkur:has(> figure:nth-child(4)) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 1fr;
+}
+.myndadalkur:has(> figure:nth-child(5):last-child) > figure:first-child {
+  grid-column: 1 / -1;
+}
+
+/* Innsíða hægri, dagskrá ofan á pappír */
+.dagskra { padding: 14mm 11mm; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+.dagskra h2 {
+  font-weight: 500;
+  font-size: 6mm;
+  letter-spacing: 0.16em;
+  margin: 0 0 5mm;
+}
+.flytj { font-size: 3.3mm; line-height: 1.5; margin-bottom: 6mm; color: #444; }
+.rod { font-size: 3.8mm; line-height: 1.35; }
+.rod .atriði { margin-bottom: 2.6mm; }
+.rod .f { display: block; color: #555; font-size: 3.2mm; font-style: italic; }
+.rod .s { font-style: italic; color: #555; }

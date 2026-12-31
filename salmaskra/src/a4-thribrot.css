@@ -1,0 +1,226 @@
+@page { size: A4 landscape; margin: 0; }
+html, body { margin: 0; padding: 0; background: #fff; }
+body {
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  color: #2a2a28;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+/* Eitt A4-blað í langformi. Síðara blaðið byrjar á nýrri prentsíðu. */
+.blad {
+  width: 297mm;
+  height: 210mm;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  page-break-after: always;
+  break-after: page;
+}
+.blad:last-child {
+  page-break-after: auto;
+  break-after: auto;
+}
+
+/* Dálkar: innri flipi 97 mm, hinir tveir 100 mm. box-sizing innifalið. */
+.dalkur {
+  box-sizing: border-box;
+  height: 210mm;
+  position: relative;
+  background: #fdfcf8;
+  flex: 0 0 auto;
+}
+.flipi { width: 97mm; }
+.fullur { width: 100mm; }
+
+.ph { color: #8a6d3b; }
+.drog {
+  position: absolute;
+  bottom: 6mm;
+  right: 6mm;
+  font-family: "Noto Serif", Georgia, serif;
+  font-size: 2.8mm;
+  letter-spacing: 0.35em;
+  color: #b0413e;
+  border: 0.25mm solid #b0413e;
+  padding: 0.8mm 2mm;
+  opacity: 0.55;
+  transform: rotate(6deg);
+  z-index: 4;
+  background: rgba(253, 252, 248, 0.65);
+}
+.drog.v { left: 6mm; right: auto; transform: rotate(-6deg); }
+
+/* Brotsmerki: stutt strik efst og neðst. Felið með .brotsmerki { display: none }. */
+.brotsmerki { position: absolute; inset: 0; pointer-events: none; z-index: 6; }
+.brotsmerki .m {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+}
+.brotsmerki .m::before,
+.brotsmerki .m::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 0;
+  height: 4mm;
+  border-left: 0.2mm solid #9a958c;
+}
+.brotsmerki .m::before { top: 0; }
+.brotsmerki .m::after { bottom: 0; }
+/* Utan: flipi 97 mm, síðan 100 mm. Innsíða speglast við snúning um stuttu brúnina. */
+.utan .brotsmerki .m1 { left: 97mm; }
+.utan .brotsmerki .m2 { left: 197mm; }
+.innan .brotsmerki .m1 { left: 100mm; }
+.innan .brotsmerki .m2 { left: 200mm; }
+
+/* Forsíða (hægri dálkur utan) */
+.forsida {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 12mm 8mm 14mm;
+}
+.kross { width: 6.5mm; height: 11mm; margin-bottom: 6mm; }
+.kross svg { width: 100%; height: 100%; display: block; }
+.lina {
+  width: 18mm;
+  height: 0.2mm;
+  background: #c8c0b2;
+  margin: 0 0 6mm;
+}
+.oval {
+  width: 62mm;
+  height: 80mm;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #eee;
+  box-shadow: 0 0 0 0.15mm #e4e0d8;
+  margin: 0 0 6mm;
+  flex: 0 0 auto;
+}
+.oval img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  display: block;
+}
+.nafn {
+  font-size: 6.6mm;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  margin: 0 0 3.5mm;
+}
+.dagsetningar {
+  font-size: 3.5mm;
+  line-height: 1.5;
+  font-style: italic;
+  color: #444;
+}
+.utfor {
+  margin-top: auto;
+  font-size: 3.3mm;
+  line-height: 1.5;
+  font-style: italic;
+}
+
+/* Baksíða (miðdálkur utan) */
+.baksida {
+  padding: 9mm 8mm 14mm;
+  display: flex;
+  flex-direction: column;
+}
+.thakkir {
+  text-align: center;
+  font-size: 3.5mm;
+  line-height: 1.55;
+  font-style: italic;
+}
+
+/*
+  Myndadálkur: fjöldi <figure> ræður uppsetningu.
+  1 fyllir; 2–3 lóðrétt; 4 = 2×2; 5 = breið + 2×2; 6+ = tvær dálkar.
+*/
+.myndadalkur {
+  display: flex;
+  flex-direction: column;
+  gap: 4mm;
+  box-sizing: border-box;
+  min-height: 0;
+}
+.flipi > .myndadalkur {
+  padding: 8mm 7mm;
+  height: 210mm;
+}
+.baksida > .myndadalkur {
+  flex: 1 1 auto;
+  width: 100%;
+  margin-bottom: 7mm;
+  gap: 3.5mm;
+}
+.myndadalkur > figure {
+  flex: 1 1 0;
+  margin: 0;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  background: #eee;
+  outline: 0.15mm solid #dcd9d2;
+}
+.myndadalkur > figure.stor { flex: 1.45 1 0; }
+.myndadalkur img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* 4 eða fleiri: tvær dálkar */
+.myndadalkur:has(> figure:nth-child(4)) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 1fr;
+}
+/* Nákvæmlega 5: efsta myndin breið, hinar 2 × 2 */
+.myndadalkur:has(> figure:nth-child(5):last-child) > figure:first-child {
+  grid-column: 1 / -1;
+}
+
+/* Innsíða: dagskrá */
+.dagskra {
+  padding: 14mm 7mm 14mm;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+.dagskra h2 {
+  font-weight: 500;
+  font-size: 5.4mm;
+  letter-spacing: 0.16em;
+  margin: 0 0 4.5mm;
+}
+.flytj {
+  font-size: 2.9mm;
+  line-height: 1.5;
+  margin-bottom: 5mm;
+  color: #333;
+}
+.rod { font-size: 3.5mm; line-height: 1.4; }
+.rod .atridi { margin-bottom: 3.4mm; }
+.rod .f { display: block; color: #555; font-size: 2.8mm; font-style: italic; }
+.rod .s { font-style: italic; color: #555; }
+.skreyting {
+  color: #b0a89a;
+  letter-spacing: 0.35em;
+  font-size: 2.8mm;
+  margin: 0 0 5mm;
+}
+

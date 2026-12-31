@@ -1,0 +1,164 @@
+/* Minningarsíða — einföld, svörunargóð síða. Skiptu út [hornklofum] og myndum. */
+:root {
+  --pappir: #f7f4ee;
+  --spjald: #fffcf7;
+  --texti: #2a2926;
+  --dempadur: #5c574e;
+  --lina: #d8d2c6;
+  --akcent: #8a6d3b;
+  --drog: #b0413e;
+  --max: 44rem;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--pappir);
+  color: var(--texti);
+  font-family: Georgia, "Noto Serif", "Times New Roman", serif;
+  line-height: 1.65;
+  font-size: 1.05rem;
+}
+.drog-band {
+  background: var(--drog);
+  color: #fff;
+  text-align: center;
+  font-family: Georgia, serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  padding: 0.45rem 1rem;
+}
+header {
+  text-align: center;
+  padding: 3rem 1.5rem 2.5rem;
+  border-bottom: 1px solid var(--lina);
+}
+.kross {
+  width: 22px;
+  height: 36px;
+  margin: 0 auto 1.6rem;
+}
+.kross svg { width: 100%; height: 100%; display: block; }
+.hofudmynd {
+  width: min(16rem, 70vw);
+  aspect-ratio: 4 / 5;
+  margin: 0 auto 1.6rem;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #eee;
+  box-shadow: 0 0 0 1px var(--lina);
+}
+.hofudmynd img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  display: block;
+}
+h1 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(2rem, 5vw, 3.1rem);
+  letter-spacing: 0.02em;
+  margin: 0 0 0.6rem;
+  color: var(--akcent);
+  font-weight: 500;
+}
+.dagsetningar {
+  color: var(--dempadur);
+  font-style: italic;
+  font-size: 1.15rem;
+  margin: 0;
+}
+main {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 1.4rem 3rem;
+}
+section {
+  padding: 2.4rem 0;
+  border-bottom: 1px solid var(--lina);
+}
+section:last-of-type { border-bottom: 0; }
+h2 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  font-size: 1.85rem;
+  letter-spacing: 0.08em;
+  text-align: center;
+  margin: 0 0 1.3rem;
+}
+.ph { color: var(--akcent); }
+.utfor-box, .blom-box {
+  background: var(--spjald);
+  border: 1px solid var(--lina);
+  padding: 1.3rem 1.4rem;
+  text-align: center;
+}
+.utfor-box p, .blom-box p { margin: 0 0 0.55rem; }
+.utfor-box p:last-child, .blom-box p:last-child { margin-bottom: 0; }
+.streymi a { color: var(--texti); }
+.aeviagrip, .ath { color: var(--dempadur); font-size: 0.95rem; }
+.aeviagrip p { margin: 0 0 1rem; }
+.aeviagrip p:last-child { margin-bottom: 0; }
+.log-listi {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.log-listi li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--lina);
+}
+.log-listi li:last-child { border-bottom: 0; }
+.log-listi .hluti { color: var(--dempadur); font-style: italic; }
+.myndasafn {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.7rem;
+}
+.myndasafn figure {
+  margin: 0;
+  background: #eee;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+.myndasafn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.myndasafn figcaption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+footer {
+  text-align: center;
+  padding: 2.2rem 1.4rem 3rem;
+  color: var(--dempadur);
+  font-style: italic;
+  border-top: 1px solid var(--lina);
+}
+footer p { margin: 0; }
+@media (min-width: 700px) {
+  .myndasafn { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 520px) {
+  .log-listi li { flex-direction: column; gap: 0.15rem; }
+  header { padding-top: 2rem; }
+}
+@media print {
+  .drog-band { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: #fff; }
+  a { text-decoration: none; color: inherit; }
+}
+
+@page { size: A4; margin: 12mm; }

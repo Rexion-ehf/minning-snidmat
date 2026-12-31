@@ -1,0 +1,179 @@
+@page { margin: 0; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #fff;
+}
+body {
+  width: 3000px;
+  height: 2121px;
+  display: flex;
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  color: #222;
+  position: relative;
+  overflow: hidden;
+}
+.p {
+  width: 1000px;
+  height: 2121px;
+  box-sizing: border-box;
+  position: relative;
+  background: #fdfdfb;
+  padding: 70px;
+}
+.fold {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(#d8d8d8, #e8e8e8, #d8d8d8);
+}
+.drog {
+  position: absolute;
+  bottom: 10px;
+  right: 30px;
+  font-family: "Noto Serif", Georgia, serif;
+  font-size: 24px;
+  letter-spacing: 6px;
+  color: #b0413e;
+  border: 2px solid #b0413e;
+  padding: 4px 14px;
+  opacity: .55;
+  transform: rotate(5deg);
+}
+.ph { color: #8a6d3b; }
+.col, .myndasida {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  height: 100%;
+}
+.col > figure, .myndasida > figure {
+  flex: 1 1 0;
+  margin: 0;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  background: #eee;
+}
+.col > figure.stor, .myndasida > figure.stor { flex: 1.45 1 0; }
+.col img, .myndasida img, .col .stadgengill, .myndasida .stadgengill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  outline: 1px solid #dcd9d2;
+}
+.col:has(> figure:nth-child(4)),
+.myndasida:has(> figure:nth-child(4)) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 1fr;
+}
+.col:has(> figure:nth-child(5):last-child) > figure:first-child,
+.myndasida:has(> figure:nth-child(5):last-child) > figure:first-child {
+  grid-column: 1 / -1;
+}
+
+/* Forsíða */
+.front {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: 170px;
+}
+.cross svg { width: 64px; height: 100px; margin-bottom: 70px; }
+.oval {
+  width: 640px;
+  height: 830px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #eee;
+}
+.oval img, .oval .stadgengill {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+.name { font-size: 64px; font-weight: 600; margin-top: 80px; }
+.dates { font-size: 42px; margin-top: 24px; line-height: 1.45; }
+.utfor {
+  position: absolute;
+  bottom: 150px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 37px;
+  line-height: 1.45;
+  font-style: italic;
+}
+
+/* Baksíða */
+.backp { display: flex; flex-direction: column; }
+.backp .im { height: 1500px; overflow: hidden; background: #eee; }
+.backp img, .backp .stadgengill {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+  outline: 1px solid #dcd9d2;
+  display: block;
+}
+.lok {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  font-size: 40px;
+  line-height: 1.55;
+  font-style: italic;
+}
+
+/* Textadálkar */
+.t {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 90px 70px;
+}
+.t h2 {
+  font-weight: 500;
+  font-size: 68px;
+  margin: 0 0 50px;
+  letter-spacing: 3px;
+}
+.flytj { font-size: 38px; line-height: 1.6; margin-bottom: 70px; }
+.rod { font-size: 44px; line-height: 1.55; }
+.rod .item { margin-bottom: 34px; }
+.rod .f { display: block; color: #555; font-size: 35px; }
+.rod .s { font-style: italic; color: #555; }
+.orn { font-size: 34px; color: #999; margin: 10px 0 60px; letter-spacing: 12px; }
+
+.stadgengill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #8a6d3b;
+  font-style: italic;
+  letter-spacing: 2px;
+  background: linear-gradient(180deg, #f3efe6, #e4dfd4);
+  width: 100%;
+  height: 100%;
+}
+
+/* Miðdálkur innann */
+.mid { padding: 70px; }
+.mid .cap {
+  text-align: center;
+  font-style: italic;
+  font-size: 36px;
+  line-height: 1.4;
+  padding: 10px 20px 0;
+}

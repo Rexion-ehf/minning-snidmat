@@ -1,0 +1,138 @@
+@page { size: A4 landscape; margin: 0; }
+html, body { margin: 0; padding: 0; background: #fff; }
+body {
+  width: 297mm;
+  height: 210mm;
+  display: flex;
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  color: #2a2a28;
+  position: relative;
+  overflow: hidden;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.sida {
+  width: 148.5mm;
+  height: 210mm;
+  box-sizing: border-box;
+  position: relative;
+  background: #fdfcf8;
+}
+.brot {
+  position: absolute;
+  left: 148.5mm;
+  top: 0;
+  width: 0.3mm;
+  height: 100%;
+  background: #e4e0d6;
+}
+.drog {
+  position: absolute;
+  bottom: 8mm;
+  right: 8mm;
+  font-family: "Noto Serif", Georgia, serif;
+  font-size: 3.2mm;
+  letter-spacing: 0.35em;
+  color: #b0413e;
+  border: 0.3mm solid #b0413e;
+  padding: 1mm 2.5mm;
+  opacity: 0.55;
+  transform: rotate(6deg);
+}
+.drog.v { left: 8mm; right: auto; transform: rotate(-6deg); }
+.ph { color: #8a6d3b; }
+
+/* Forsíða */
+.forsida {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 22mm 14mm 18mm;
+}
+.kross { width: 9mm; height: 16mm; margin-bottom: 10mm; }
+.kross svg { width: 100%; height: 100%; display: block; }
+.lina {
+  width: 28mm;
+  height: 0.25mm;
+  background: #c8c0b2;
+  margin: 0 0 10mm;
+}
+.nafn {
+  font-size: 9.5mm;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  margin: 0 0 6mm;
+}
+.dagsetningar {
+  font-size: 4.4mm;
+  line-height: 1.55;
+  font-style: italic;
+  color: #444;
+}
+.utfor {
+  margin-top: auto;
+  font-size: 4mm;
+  line-height: 1.55;
+  font-style: italic;
+}
+
+/* Baksíða */
+.baksida {
+  padding: 22mm 16mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+.baksida .mynd {
+  width: 100%;
+  height: 95mm;
+  overflow: hidden;
+  background: #eee;
+  margin-bottom: 10mm;
+  outline: 0.2mm solid #dcd9d2;
+}
+.baksida img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thakkir {
+  font-size: 4.2mm;
+  line-height: 1.6;
+  font-style: italic;
+}
+
+/* Innsíða, texti */
+.texti {
+  padding: 16mm 14mm;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.texti h2 {
+  font-weight: 500;
+  font-size: 6.5mm;
+  letter-spacing: 0.18em;
+  margin: 0 0 6mm;
+}
+.flytj {
+  font-size: 3.6mm;
+  line-height: 1.55;
+  margin-bottom: 7mm;
+  color: #333;
+}
+.rod { font-size: 4.1mm; line-height: 1.45; }
+.rod .atriði { margin-bottom: 3.2mm; }
+.rod .f { display: block; color: #555; font-size: 3.4mm; font-style: italic; }
+.rod .s { font-style: italic; color: #555; }
+.skreyting { color: #b0a89a; letter-spacing: 0.4em; font-size: 3.2mm; margin: 5mm 0; }
+
+/* Innsíða, mynd */
+.myndasida { padding: 14mm; display: flex; }
+.myndasida .rammi {
+  flex: 1;
+  overflow: hidden;
+  background: #eee;
+  outline: 0.2mm solid #dcd9d2;
+}
+.myndasida img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }

@@ -1,0 +1,21 @@
+# Stýrikerfi og ritlar
+.DS_Store
+Thumbs.db
+*~
+*.swp
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Prentpróf og tímabundnar skrár
+tmp/
+*.tmp
+
+# Einkagögn eiga ekki að rata í sniðmátið.
+# Vistaðu persónulegar myndir, bréf og útfyllt skjöl hér.
+einkagogn/

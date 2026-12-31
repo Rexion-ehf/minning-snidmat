@@ -1,0 +1,91 @@
+@page { size: A4 landscape; margin: 0; }
+html, body { margin: 0; padding: 0; background: #fff; }
+body {
+  width: 297mm;
+  height: 210mm;
+  display: flex;
+  font-family: "Source Sans 3", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: #1f1f1d;
+  position: relative;
+  overflow: hidden;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.sida {
+  width: 148.5mm;
+  height: 210mm;
+  box-sizing: border-box;
+  position: relative;
+  background: #fff;
+}
+.brot {
+  position: absolute;
+  left: 148.5mm;
+  top: 0;
+  width: 0.2mm;
+  height: 100%;
+  background: #e8e8e6;
+}
+.drog {
+  position: absolute;
+  bottom: 8mm;
+  right: 8mm;
+  font-size: 3mm;
+  letter-spacing: 0.4em;
+  color: #b0413e;
+  border: 0.3mm solid #b0413e;
+  padding: 1mm 2.4mm;
+  opacity: 0.55;
+  transform: rotate(5deg);
+  font-weight: 600;
+}
+.drog.v { left: 8mm; right: auto; transform: rotate(-5deg); }
+.ph { color: #8a6d3b; }
+
+/* Forsíða: vinstri typography, hægri rými */
+.forsida { padding: 22mm 16mm 18mm; display: flex; flex-direction: column; }
+.merki {
+  font-size: 2.8mm;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  color: #888;
+  margin-bottom: 14mm;
+}
+.nafn {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  font-size: 11mm;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  margin: 0 0 8mm;
+}
+.strik { width: 12mm; height: 0.35mm; background: #1f1f1d; margin: 0 0 8mm; }
+.dagsetningar { font-size: 3.8mm; color: #555; line-height: 1.6; }
+.utfor { margin-top: auto; font-size: 3.6mm; line-height: 1.6; color: #333; }
+
+.baksida { padding: 22mm 16mm; display: flex; flex-direction: column; justify-content: flex-end; }
+.baksida .thakkir { font-size: 3.8mm; line-height: 1.65; color: #333; max-width: 100mm; }
+
+.myndasida { padding: 16mm; }
+.myndasida .rammi { width: 100%; height: 100%; overflow: hidden; background: #f2f2f0; }
+.myndasida img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.texti { padding: 16mm 15mm; display: flex; flex-direction: column; }
+.texti h2 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  font-size: 7mm;
+  margin: 0 0 3mm;
+}
+.flytj { font-size: 3.3mm; line-height: 1.5; color: #555; margin-bottom: 8mm; }
+.rod { font-size: 3.7mm; }
+.rod .atriði {
+  display: flex;
+  justify-content: space-between;
+  gap: 4mm;
+  padding: 2.4mm 0;
+  border-bottom: 0.15mm solid #e4e4e1;
+}
+.rod .atriði:last-child { border-bottom: 0; }
+.rod .s { font-style: italic; color: #777; }
+.rod .lag { text-align: right; color: #333; }

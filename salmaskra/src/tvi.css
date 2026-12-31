@@ -1,0 +1,170 @@
+@page { margin: 0; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #fff;
+}
+body {
+  width: 2400px;
+  height: 1697px;
+  display: flex;
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  color: #222;
+  position: relative;
+  overflow: hidden;
+}
+.page {
+  width: 1200px;
+  height: 1697px;
+  box-sizing: border-box;
+  position: relative;
+  background: #fdfdfb;
+}
+.fold {
+  position: absolute;
+  left: 1199px;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(#ddd, #e8e8e8, #ddd);
+}
+.drog {
+  position: absolute;
+  bottom: 8px;
+  right: 40px;
+  font-family: "Noto Serif", Georgia, serif;
+  font-size: 26px;
+  letter-spacing: 6px;
+  color: #b0413e;
+  border: 2px solid #b0413e;
+  padding: 6px 16px;
+  opacity: .55;
+  transform: rotate(6deg);
+}
+.drog.l {
+  left: 40px;
+  right: auto;
+  transform: rotate(-6deg);
+}
+.ph { color: #8a6d3b; }
+
+/* Forsíða */
+.front {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: 130px;
+}
+.cross { font-size: 0; margin-bottom: 60px; }
+.cross svg { width: 70px; height: 110px; }
+.oval {
+  width: 620px;
+  height: 800px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px #e4e0d8;
+  background: #eee;
+}
+.oval img, .oval .stadgengill {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+.name {
+  font-size: 76px;
+  font-weight: 600;
+  margin-top: 70px;
+  letter-spacing: 1px;
+}
+.dates {
+  font-size: 42px;
+  margin-top: 22px;
+  line-height: 1.45;
+}
+.utfor {
+  position: absolute;
+  bottom: 110px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 36px;
+  line-height: 1.45;
+  font-style: italic;
+}
+
+/* Baksíða, myndanet. Fjöldi <figure> ræður uppsetningu; class="stor" spannar báðar dálka. */
+.back {
+  padding: 70px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+.back > figure {
+  flex: 1 1 0;
+  margin: 0;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  background: #eee;
+}
+.back > figure.stor { flex: 1.25 1 0; }
+.back img, .back .stadgengill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* 3 eða fleiri: tvær dálkar. class="stor" spannar breiddina (sjálfgefið fyrsta og síðasta). */
+.back:has(> figure:nth-child(3)) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 1fr;
+}
+.back > figure.stor, .back > figure.big { grid-column: 1 / -1; }
+.back:has(> figure:nth-child(5):last-child) > figure:first-child { grid-column: 1 / -1; }
+
+/* Innsíða */
+.photo { padding: 70px; display: flex; }
+.photo .im, .photo img, .photo .stadgengill {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+  outline: 1px solid #dcd9d2;
+  background: #eee;
+}
+.text {
+  padding: 100px 110px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.text h2 {
+  font-weight: 500;
+  font-size: 60px;
+  margin: 0 0 40px;
+  letter-spacing: 3px;
+}
+.flytj { font-size: 36px; line-height: 1.55; margin-bottom: 60px; }
+.flytj b { font-weight: 600; }
+.rod { font-size: 39px; line-height: 1.7; margin: 0 auto; }
+.rod .s { font-style: italic; color: #555; }
+.rod .f { color: #555; font-size: 33px; }
+.orn { font-size: 34px; color: #999; margin: 40px 0 34px; letter-spacing: 12px; }
+.lok { font-size: 36px; line-height: 1.5; font-style: italic; }
+
+.stadgengill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #8a6d3b;
+  font-style: italic;
+  letter-spacing: 2px;
+  background: linear-gradient(180deg, #f3efe6, #e4dfd4);
+}

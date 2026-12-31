@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="is">
+<head>
+  <meta charset="utf-8">
+  <title>Sálmaskrá, A4-þríbrot, utan — drög</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="a4-thribrot.css">
+</head>
+<body>
+  <div class="blad utan">
+    <div class="dalkur flipi">
+      <div class="myndadalkur">
+        <!--
+          Myndir á flipanum. Bættu við eða eyddu <figure> eftir þörfum;
+          uppsetningin aðlagar sig sjálfkrafa:
+            1 mynd          — fyllir dálkinn
+            2–3             — raðast lóðrétt, jafnar
+            4               — 2 × 2
+            5               — ein breið efst, svo 2 × 2
+            6 eða fleiri    — tvær dálkar
+          Skiptu src út fyrir eigin mynd. Hlutfallið helst (object-fit: cover).
+        -->
+        <figure><img src="../myndir/mynd-stadgengill-standandi.png" alt="Staðgengill myndar"></figure>
+        <figure><img src="../myndir/mynd-stadgengill.png" alt="Staðgengill myndar"></figure>
+        <figure><img src="../myndir/mynd-stadgengill-standandi.png" alt="Staðgengill myndar"></figure>
+      </div>
+      <div class="drog v">DRÖG</div>
+    </div>
+    <div class="dalkur fullur baksida">
+      <div class="myndadalkur">
+      <!--
+        Myndir ofan við þakkir. Bættu við eða eyddu <figure> eftir þörfum;
+        ein mynd fyllir svæðið, fleiri fléttast eins og á flipanum.
+      -->
+        <figure><img src="../myndir/innsida-stadgengill.png" alt="Staðgengill myndar"></figure>
+      </div>
+      <div class="thakkir">
+        Ástvinir þakka vináttu og samúð.<br>
+        <span class="ph">[Upplýsingar um erfidrykkju]</span><br><br>
+        <span class="ph">[Jarðsett verður í kirkjugarði / önnur tilhögun]</span>
+      </div>
+      <div class="drog">DRÖG</div>
+    </div>
+    <div class="dalkur fullur forsida">
+      <div class="kross" aria-hidden="true"><svg viewBox="0 0 28 48"><rect x="12" y="0" width="4" height="48" fill="#3a3a38"/><rect x="0" y="12" width="28" height="4" fill="#3a3a38"/></svg></div>
+      <div class="lina"></div>
+      <div class="oval"><img src="../myndir/forsida-stadgengill.png" alt="Staðgengill forsíðumyndar"></div>
+      <div class="nafn ph">[Fullt nafn]</div>
+      <div class="dagsetningar">Fædd(ur) <span class="ph">[dagsetning]</span><br>Dáin(n) <span class="ph">[dagsetning]</span></div>
+      <div class="lina" style="margin:7mm 0 0"></div>
+      <div class="utfor">Útför frá <span class="ph">[kirkja]</span><br><span class="ph">[dagsetning]</span> kl. <span class="ph">[tími]</span></div>
+      <div class="drog">DRÖG</div>
+    </div>
+    <div class="brotsmerki" aria-hidden="true"><span class="m m1"></span><span class="m m2"></span></div>
+  </div>
+</body>
+</html>
